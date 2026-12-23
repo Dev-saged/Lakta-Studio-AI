@@ -17,15 +17,17 @@ START = "<!-- repomap:auto:start (tools/repomap.py — لا تعدّل يدوي�
 END = "<!-- repomap:auto:end -->"
 SKIP_DIRS = {".git", "build", "node_modules", ".gradle", ".claude", ".idea", ".pypackages",
              "__pycache__", "dist", "out", "releases", "snapshots", "vendor", ".venv"}
-SRC_EXT = {".kt", ".kts", ".java", ".py", ".js", ".mjs", ".cjs", ".ts", ".tsx", ".jsx",
+SRC_EXT = {".dart", ".kt", ".kts", ".java", ".py", ".js", ".mjs", ".cjs", ".ts", ".tsx", ".jsx",
            ".html", ".css", ".yml", ".yaml", ".json", ".xml", ".gradle", ".md", ".rules", ".sh"}
-SYMBOL_EXT = {".kt", ".java", ".py", ".js", ".mjs", ".cjs", ".ts", ".tsx", ".jsx"}
+SYMBOL_EXT = {".dart", ".kt", ".java", ".py", ".js", ".mjs", ".cjs", ".ts", ".tsx", ".jsx"}
 MAX_BYTES = 600_000
 MAX_SYMS = 7
 
 KT = re.compile(r"^(?!\s)(?:@\w+(?:\([^)]*\))?\s+)*(?:(?:public|internal|data|sealed|enum|abstract|open|inline|suspend|annotation|value|tailrec|operator|infix|expect|actual)\s+)*"
                 r"(class|object|interface|fun)\s+(?:<[^>]+>\s*)?([A-Za-z_][\w.]*)")
 JAVA = re.compile(r"^\s{0,4}(?:public\s+|protected\s+)?(?:static\s+)?(?:final\s+)?(?:abstract\s+)?(class|interface|enum)\s+(\w+)")
+# dart-symbols
+DART = re.compile(r"^(abstract |final |base |sealed |mixin )*(class|enum|mixin|extension|typedef)\s+(\w+)")
 PY = re.compile(r"^(?:async\s+)?(class|def)\s+([A-Za-z]\w*)")
 JS = re.compile(r"^(?:export\s+)?(?:default\s+)?(?:async\s+)?(function|class)\s+(\w+)|^(?:export\s+)?const\s+(\w+)\s*=\s*(?:async\s*)?(?:\(|function)")
 
@@ -64,6 +66,9 @@ def symbols(path, text):
         elif ext == ".java":
             m = JAVA.match(line)
             name = m.group(2) if m else None
+        elif ext == ".dart":
+            m = DART.match(line)
+            name = m.group(3) if m and not m.group(3).startswith("_") else None
         elif ext == ".py":
             m = PY.match(line)
             name = m.group(2) if m and not m.group(2).startswith("_") else None
