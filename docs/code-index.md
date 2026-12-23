@@ -4,7 +4,7 @@
 
 <!-- repomap:auto:start (tools/repomap.py — لا تعدّل يدوياً) -->
 ## Code index (auto)
-> 42 ملفاً · 8521 سطراً. للتفاصيل: Grep باسم الرمز ثم Read بنطاق أسطر، لا تقرأ الملفات الكبيرة كاملة.
+> 42 ملفاً · 8526 سطراً. للتفاصيل: Grep باسم الرمز ثم Read بنطاق أسطر، لا تقرأ الملفات الكبيرة كاملة.
 > الأكبر: index.html 1984 · server.py 745 · pipeline.py 457 · templates.py 430 · env.py 309 · director.py 305 · jobs.py 282 · render.py 268
 
 ### ./
@@ -52,7 +52,7 @@
 - voice.py (142): edge, gemini, synth, align, preview, voices
 - watch.py (110): Watcher
 ### tools/
-- repomap.py (146): files, symbols, build, main
+- repomap.py (151): files, symbols, build, main
 ### web/
 - index.html (1984)
 - sw.js (11)
